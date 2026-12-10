@@ -1,0 +1,81 @@
+apply plugin: 'com.android.application'
+
+// Release signing key lives outside the source tree: android-port/keystore/ (keep it safe; updates need the same key).
+def keystorePropsFile = rootProject.file('../keystore/keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) keystoreProps.load(new FileInputStream(keystorePropsFile))
+
+android {
+    namespace 'com.winlator'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.subahibi'
+        minSdkVersion 26
+        targetSdkVersion 28
+        versionCode 104
+        versionName "1.4"
+        // shown on the launcher as "Updated dd/mm/yyyy"
+        buildConfigField "String", "BUILD_DATE", "\"${new java.text.SimpleDateFormat('dd/MM/yyyy').format(new Date())}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+        debug {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+    }
+
+    ndkVersion '24.0.8215888'
+
+    externalNativeBuild {
+        cmake {
+            version '3.22.1'
+            path 'src/main/cpp/CMakeLists.txt'
+        }
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.appcompat:appcompat:1.4.0'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'com.github.luben:zstd-jni:1.5.2-3@aar'
+    implementation 'org.tukaani:xz:1.12'
+    implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.5.1'
+}

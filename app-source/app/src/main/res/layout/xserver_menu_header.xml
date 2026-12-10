@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYSTEM menu header in the launcher's Glyphy style: black, dot wordmark with the blue square, grey byline -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FF000000"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="22dp"
+    android:paddingBottom="18dp">
+
+    <!-- the launcher's dot-matrix RABBITHOLE wordmark with its blue square (added in XServerDisplayActivity) -->
+    <FrameLayout
+        android:id="@+id/MenuHeaderWordmark"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="SYSTEM"
+        android:fontFamily="monospace"
+        android:textSize="11sp"
+        android:letterSpacing="0.04"
+        android:textColor="#FF808080" />
+</LinearLayout>
