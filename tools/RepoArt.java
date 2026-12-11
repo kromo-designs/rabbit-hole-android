@@ -5,14 +5,14 @@ import javax.imageio.ImageIO;
 
 /**
  * Repository artwork, toned in the loading bar's purple -> blue: the game's "Down the Rabbit-Hole / July 20" chapter card (dayyk0720 in data02940.arc,
- * decoded to PNG with tools/cbg.py) behind the RABBITHOLE wordmark layers from tools/make_graphics.py.
+ * decoded to PNG with tools/cbg.py, its handwritten title removed with tools/RemoveTitle.java) behind the RABBITHOLE wordmark layers from tools/make_graphics.py.
  *
- *   java RepoArt.java <dayyk0720.png> <layer dir> <docs dir>
+ *   java RepoArt.java <dayyk0720-clean.png> <layer dir> <docs dir>
  */
 public class RepoArt {
     public static void main(String[] a) throws Exception {
         BufferedImage cg = ImageIO.read(new File(a[0]));
-        compose(cg, new File(a[1], "wordmark-banner.png"), 1500, 480, 360, 0, new File(a[2], "banner.png"));
+        compose(cg, new File(a[1], "wordmark-banner.png"), 1500, 480, 360, 0.10f, new File(a[2], "banner.png"));
         compose(cg, new File(a[1], "wordmark-social-preview.png"), 1280, 640, 400, 0.10f, new File(a[2], "social-preview.png"));
     }
 

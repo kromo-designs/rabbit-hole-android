@@ -33,8 +33,6 @@ Oneline translation team.
 - **Total time played** shown on the launcher.
 - A loading screen with drifting light motes. Tap it to hear a short voice line from the game.
 
-<p align="center"><img src="docs/icon.png" alt="App icon" width="128"></p>
-
 ## Requirements
 
 | | |
