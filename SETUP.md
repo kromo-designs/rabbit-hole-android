@@ -6,7 +6,10 @@ the files you copy there.
 
 ## 1. Prepare the game on a computer
 
-1. Install *Subarashiki Hibi HD* for Windows.
+You need two things. See [Get the game](README.md#get-the-game) for where they come from.
+
+1. Install *Subarashiki Hibi ~Furenzoku Sonzai~ Full Voice HD* for Windows, then run the official update
+   `SubahibiHDPatch100.exe`. Other editions are different game versions and are not supported.
 2. Install the full Oneline English patch into the game folder. Its download comes in several zips, with
    the patch files split between parts 001 and 002. Extract both into the same game folder.
 3. Check that the game folder now holds:

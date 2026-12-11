@@ -16,6 +16,8 @@ Oneline translation team.
 
 ## Features
 
+<p align="center"><img src="docs/before-after.png" alt="The same line before and after: the original small, thin text over a pale box, and Rabbithole's larger serif text in a dark box" width="100%"></p>
+
 - **Boots straight into the game.** Tap PLAY. The Windows environment sets itself up on first launch.
 - **Touch controls for reading.** Tap to advance, long-press for the menu, swipe down for the backlog, and
   side buttons in the black bars (MENU, LOG, HIDE, SKIP, AUTO, SYSTEM, NEXT).
@@ -39,7 +41,24 @@ Oneline translation team.
 |---|---|
 | Phone | Android 8 or newer, 64-bit ARM (arm64). Tested on a Nothing Phone (4a) Pro (Snapdragon). |
 | Storage | About 4.5 GB for the game folder, plus about 1.5 GB for the app's runtime. |
-| Game | *Subarashiki Hibi HD* for Windows with the full Oneline English patch. |
+| Game | *Subarashiki Hibi Full Voice HD* for Windows, updated, with the full Oneline English patch. See [Get the game](#get-the-game). |
+
+## Get the game
+
+Rabbithole needs a legally bought copy of the game. Please support the people who made it.
+
+1. **The game:** *Subarashiki Hibi ~Furenzoku Sonzai~ **Full Voice HD*** (素晴らしき日々 ～不連続存在～ フルボイスHD)
+   for Windows, by KeroQ, in Japanese. Buy it from a Japanese retailer that sells the download or the disc,
+   then install the official update `SubahibiHDPatch100.exe`. Other editions, such as the 15th Anniversary
+   edition, are different game versions and Rabbithole cannot patch them.
+2. **The English patch:** the Oneline patch for the Full Voice HD edition. It is announced on the
+   [Oneline Discord](https://discord.gg/zzjpgFD), as listed in the patch's own readme.
+
+If you only want to read the story in English on a PC, the official English edition is
+*Wonderful Everyday ~Diskontinuierliches Dasein~* by Frontwing. It is a different release from the one
+Rabbithole runs, so it does not work with this app.
+
+Rabbithole does not link to or support unofficial downloads of the game.
 
 ## Install
 
