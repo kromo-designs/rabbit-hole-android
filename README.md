@@ -2,7 +2,7 @@
 
 # Rabbithole
 
-**Rabbithole** is an unofficial Android port of the visual novel *Subarashiki Hibi ~Furenzoku Sonzai~ HD*
+**Rabbithole** is an unofficial Android port of the visual novel *Subarashiki Hibi HD*
 (素晴らしき日々 ～不連続存在～ HD) with the Oneline English patch. It runs the original Windows game on your
 phone through Wine and Box64 (a customised [Winlator](https://github.com/brunodev85/winlator)), with a launcher
 and touch controls made for reading a visual novel.
