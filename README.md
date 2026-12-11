@@ -47,7 +47,7 @@ Oneline translation team.
 
 Rabbithole needs a legally bought copy of the game. Please support the people who made it.
 
-1. **The game:** *Subarashiki Hibi ~Furenzoku Sonzai~ **Full Voice HD*** (素晴らしき日々 ～不連続存在～ フルボイスHD)
+1. **The game:** *Subarashiki Hibi \~Furenzoku Sonzai\~ **Full Voice HD*** (素晴らしき日々 ～不連続存在～ フルボイスHD)
    for Windows, by KeroQ, in Japanese. Buy it from a Japanese retailer that sells the download or the disc,
    then install the official update `SubahibiHDPatch100.exe`. Other editions, such as the 15th Anniversary
    edition, are different game versions and Rabbithole cannot patch them.
@@ -55,7 +55,7 @@ Rabbithole needs a legally bought copy of the game. Please support the people wh
    [Oneline Discord](https://discord.gg/zzjpgFD), as listed in the patch's own readme.
 
 If you only want to read the story in English on a PC, the official English edition is
-*Wonderful Everyday ~Diskontinuierliches Dasein~* by Frontwing. It is a different release from the one
+*Wonderful Everyday \~Diskontinuierliches Dasein\~* by Frontwing. It is a different release from the one
 Rabbithole runs, so it does not work with this app.
 
 Rabbithole does not link to or support unofficial downloads of the game.
