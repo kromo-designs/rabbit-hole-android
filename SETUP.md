@@ -10,35 +10,40 @@ You need two things. See [Get the game](README.md#get-the-game) for where they c
 
 1. Install *Subarashiki Hibi \~Furenzoku Sonzai\~ Full Voice HD* for Windows, then run the official update
    `SubahibiHDPatch100.exe`. Other editions are different game versions and are not supported.
-2. Install the full Oneline English patch into the game folder. Its download comes in several zips, with
-   the patch files split between parts 001 and 002. Extract both into the same game folder.
-3. Check that the game folder now holds:
-   - `BGI.exe`, `sysprg.arc`, `sysgrp.arc`, `system.arc` and all the `data*.arc` files;
-   - `Script/CVTD/` (117 translated scripts), `Graphic/CVTD/` (473 translated images) and `ipl._bp`.
+2. Download the Oneline English patch. **Don't extract it:** Rabbithole installs it on the phone for you.
+3. Check that the game folder holds `BGI.exe`, `sysprg.arc`, `sysgrp.arc`, `system.arc` and all the
+   `data*.arc` files.
 
    Optional: `BGI.gdb` and `UserData/`, if you want to keep your PC saves and unlocks.
 
 You can leave out the installers (`SubahibiHDPatch100.exe`, `SubahibiHDUpdate100.exe`,
 `Uninstaller.exe`) to save space.
 
-## 2. Copy the game to the phone
+## 2. Copy the game and the patch to the phone
 
-Copy the whole game folder into the phone's **Download** folder and name it `rabbit-hole`:
+1. Copy the whole game folder into the phone's **Download** folder and name it `rabbit-hole`:
 
-```
-Internal storage/Download/rabbit-hole/BGI.exe
-Internal storage/Download/rabbit-hole/data01000.arc
-...
-```
+   ```
+   Internal storage/Download/rabbit-hole/BGI.exe
+   Internal storage/Download/rabbit-hole/data01000.arc
+   ...
+   ```
 
-The easiest way is USB: connect the phone in *File transfer* mode and drag the folder in. On a Mac, use
-OpenMTP or Android File Transfer. The folder is about 4.5 GB.
+2. Copy the English patch's downloaded files into **Download** as they are, still zipped. Rabbithole
+   reads `.zip` and `.7z` files, including split ones (`.001`, `.002` …) and patches spread over several
+   downloads. You can also put them inside `rabbit-hole`, or download them straight to the phone.
+
+The easiest way is USB: connect the phone in *File transfer* mode and drag the files in. On a Mac, use
+OpenMTP or Android File Transfer. The game folder is about 4.5 GB.
+
+Already installed the patch on your PC? That works too: copying the game folder with its `Script`,
+`Graphic` and `ipl._bp` brings the patch along.
 
 If you keep the game somewhere else, Rabbithole lets you pick that folder later.
 
 ## 3. Install the app
 
-1. Download `Rabbithole-v1.4.apk` from [Releases](../../releases) on the phone.
+1. Download `Rabbithole-v1.5.apk` from [Releases](../../releases) on the phone.
 2. Open it. When Android asks, allow your browser or file manager to **install unknown apps**, then tap
    *Install*.
 
@@ -48,11 +53,14 @@ several years), plus about 1.5 GB free for the app's runtime.
 ## 4. First start
 
 1. Open **Rabbithole** and allow access to files when asked.
-2. The launcher shows `GAME FOLDER /storage/emulated/0/Download/rabbit-hole` and a red
-   *English patch detected* note.
+2. The launcher shows `GAME FOLDER /storage/emulated/0/Download/rabbit-hole` and the English patch's
+   state: *English patch found* (it will be installed at PLAY) or *English patch installed*.
+   - If it says *English patch not found*, check that the patch files are in Download. Tap the note for help.
+   - RAR downloads can't be opened on the phone. Use a .zip or .7z download, or extract it and copy the folder.
    - If it says the game was not found, tap the folder icon next to *Advanced* and choose your game folder.
 3. Tap **PLAY**.
-   - The first launch unpacks the Windows runtime, which takes 1–3 minutes.
+   - The first launch installs the English patch (each file is checked before it is used) and unpacks the
+     Windows runtime, which takes 1–3 minutes. Afterwards you can delete the patch downloads.
    - It also patches the game folder for phone reading. Every file it replaces is first kept beside it as
      `<name>.orig`, so you can always undo.
    - After that, the game reaches its title screen in about 40 seconds.

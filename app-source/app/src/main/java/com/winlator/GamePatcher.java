@@ -273,6 +273,10 @@ public final class GamePatcher {
                     }
                 }
                 byte[] want = BgiCodec.decode(raw);
+                // decode() hands back its input when the file isn't compressed (scripts such as end3zk). XORing that
+                // array in place would also change `current`, and the backup below would keep the edited file
+                // instead of the English patch's own (so full-length credits could never be rebuilt from it).
+                if (want == raw) want = raw.clone();
                 byte[] delta = want.length == size ? inflate(readAsset(context, "subahibi/delta/" + e[0] + "/" + rel + ".z"), size) : null;
                 if (delta != null) for (int i = 0; i < size; i++) want[i] ^= delta[i];
                 if (delta == null || !md5(want).equals(e[4])) {

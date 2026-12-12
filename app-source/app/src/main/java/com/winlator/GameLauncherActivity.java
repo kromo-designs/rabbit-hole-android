@@ -67,9 +67,8 @@ public class GameLauncherActivity extends AppCompatActivity {
     private static final String PREF_SHORT_CREDITS = "subahibi_short_credits";
     private static final String SETUP_VERSION = "15";
     private TextView versionView;
-    // File counts of the Oneline English patch (Script/CVTD, Graphic/CVTD). Fewer means a partial copy.
-    private static final int PATCH_SCRIPT_FILES = 117;
-    private static final int PATCH_GRAPHIC_FILES = 473;
+    // Where the README explains which game edition and English patch to get.
+    private static final String GET_THE_GAME_URL = "https://github.com/kromo-designs/rabbit-hole-android#get-the-game";
     private static final String WINEDEBUG = "-all";
     private static final String PREF_PATCH_STATUS = "subahibi_patch_status";
     private static final String GAME_SCREEN_SIZE = "1920x1080";
@@ -480,6 +479,11 @@ public class GameLauncherActivity extends AppCompatActivity {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("Version " + BuildConfig.VERSION_NAME + ": developer notes")
             .setMessage(squareBullets(
+                "NEW IN 1.5: ENGLISH PATCH INSTALLER\n" +
+                "• Installs the English patch for you: put the patch download in your Download folder as it is (.zip, .7z or split parts) and tap PLAY. Every file is checked before it is used\n" +
+                "• Fixed a crash in scenes with full-screen text (an error pop-up about the window's area, first seen in the classroom on day one)\n" +
+                "• Full-screen text now fits inside a wider panel instead of running past its edges\n" +
+                "• Fixed the full-length ending credits: the short-credits switch could overwrite the backup they are rebuilt from. Repaired automatically when the patch download is still on the phone\n\n" +
                 "NEW IN 1.4: RABBITHOLE\n" +
                 "\u2022 Public release: the app no longer carries any game files. Its patches are rebuilt on your phone from your own copy of the game\n" +
                 "\u2022 Unlock all CGs & scenes switch (your save is never changed; turn it off to see your real progress)\n" +
@@ -554,23 +558,90 @@ public class GameLauncherActivity extends AppCompatActivity {
         return null;
     }
 
-    /** Returns a list of missing English-patch pieces (empty = patch fully present). */
-    private static ArrayList<String> checkEnglishPatch(File dir) {
-        ArrayList<String> missing = new ArrayList<>();
-        File script = findChild(dir, "Script");
-        File scriptCvtd = script != null ? findChild(script, "CVTD") : null;
-        String[] scripts = scriptCvtd != null ? scriptCvtd.list() : null;
-        if (scripts == null || scripts.length == 0) missing.add("Script/CVTD");
-        else if (scripts.length < PATCH_SCRIPT_FILES) missing.add("Script/CVTD (" + scripts.length + " of " + PATCH_SCRIPT_FILES + " files)");
+    // ---------------------------------------------------------------- English patch
 
-        File graphic = findChild(dir, "Graphic");
-        File graphicCvtd = graphic != null ? findChild(graphic, "CVTD") : null;
-        String[] graphics = graphicCvtd != null ? graphicCvtd.list() : null;
-        if (graphics == null || graphics.length == 0) missing.add("Graphic/CVTD");
-        else if (graphics.length < PATCH_GRAPHIC_FILES) missing.add("Graphic/CVTD (" + graphics.length + " of " + PATCH_GRAPHIC_FILES + " files)");
+    private final java.util.concurrent.ExecutorService patchExecutor = Executors.newSingleThreadExecutor();
+    private int patchCheckId;
+    private boolean installingPatch;
 
-        if (findChild(dir, "ipl._bp") == null) missing.add("ipl._bp");
-        return missing;
+    private static File downloadsDir() {
+        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+    }
+
+    /** Checks the English patch off the UI thread (the first look hashes ~127 MB) and shows the result. */
+    private void refreshPatchStatus(File dir) {
+        final int id = ++patchCheckId;
+        if (!installingPatch) setPatchText(0x99EBEBF5, "Checking the English patch…", false);
+        patchExecutor.execute(() -> {
+            EnglishPatchInstaller.Status s = EnglishPatchInstaller.check(this, dir, downloadsDir());
+            runOnUiThread(() -> {
+                if (id == patchCheckId && !installingPatch) showPatchStatus(s);
+            });
+        });
+    }
+
+    private void showPatchStatus(EnglishPatchInstaller.Status s) {
+        if (s.total == 0) {
+            setPatchText(0xFFF2C266, "⚠ Could not read the English patch list.", false);
+        }
+        else if (s.complete()) {
+            setPatchText(0xFF6A9BE0, "✓ English patch installed", false);
+        }
+        else if (!s.sources.isEmpty()) {
+            ArrayList<String> names = new ArrayList<>();
+            for (File f : s.sources) if (names.size() < 2) names.add(f.getName());
+            String more = s.sources.size() > 2 ? " and " + (s.sources.size() - 2) + " more" : "";
+            int missing = s.total - s.installed;
+            setPatchText(0xFF6A9BE0, s.installed == 0
+                ? "✓ English patch found in " + String.join(", ", names) + more + "\nIt will be installed automatically when you tap PLAY."
+                : "✓ " + missing + " English patch file" + (missing == 1 ? " is" : "s are") + " missing or damaged." +
+                  "\nThey will be restored from " + String.join(", ", names) + more + " when you tap PLAY.", false);
+        }
+        else if (!s.unreadable.isEmpty()) {
+            setPatchText(0xFFF2C266, "⚠ Can't open " + String.join(", ", s.unreadable) + " on the phone." +
+                "\nPlease use the patch's .zip or .7z download instead, or extract it and put the folder in Download.\nTap here for help.", true);
+        }
+        else if (s.installed > 0) {
+            setPatchText(0xFFF2C266, "⚠ English patch incomplete: " + (s.total - s.installed) + " of " + s.total + " files missing." +
+                "\nPut the patch's downloaded files (.zip or .7z, no need to extract) in your Download folder and tap PLAY.\nTap here for help.", true);
+        }
+        else {
+            setPatchText(0xFFF2C266, "⚠ English patch not found." +
+                "\nDownload the Oneline English patch for Full Voice HD and put its files in your Download folder as they are (.zip or .7z, no need to extract). Rabbithole installs it when you tap PLAY." +
+                "\nTap here for help.", true);
+        }
+    }
+
+    private void setPatchText(int colour, String text, boolean helpLink) {
+        patchView.setTextColor(colour);
+        patchView.setText(text);
+        patchView.setOnClickListener(helpLink ? (v) -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GET_THE_GAME_URL)));
+            }
+            catch (Exception e) {
+                showError("Open " + GET_THE_GAME_URL + " in a browser.");
+            }
+        } : null);
+        patchView.setClickable(helpLink);
+    }
+
+    /** At PLAY: installs any missing patch files from the player's downloads. Runs on the launch thread. */
+    private String installEnglishPatch(File dir, Handler handler) {
+        EnglishPatchInstaller.Status s = EnglishPatchInstaller.check(this, dir, downloadsDir());
+        if (s.complete() || s.sources.isEmpty()) return null;
+        handler.post(() -> {
+            installingPatch = true;
+            setPatchText(0xFF6A9BE0, "Installing the English patch…", false);
+        });
+        EnglishPatchInstaller.Result r = EnglishPatchInstaller.install(this, dir, s, (done, total, source) -> {
+            if (done % 10 == 0 || done == total) handler.post(() -> setPatchText(0xFF6A9BE0,
+                "Installing the English patch… " + done + " / " + total + "\nfrom " + source, false));
+        });
+        handler.post(() -> installingPatch = false);
+        if (r.stillMissing.isEmpty()) return "✓ English patch installed (" + r.installed + " files)";
+        String why = r.problems.isEmpty() ? "" : " (" + r.problems.get(0) + ")";
+        return "⚠ English patch: " + r.stillMissing.size() + " file(s) could not be installed" + why;
     }
 
     private com.winlator.widget.BannerView banner;
@@ -624,10 +695,10 @@ public class GameLauncherActivity extends AppCompatActivity {
         }
         gameDir = locateGameDir();
         if (gameDir == null) {
-            statusView.setText("Game files not found.\n\nCopy the whole game folder (the one containing BGI.exe, sysprg.arc and the data*.arc files, " +
-                "plus the English patch's Script, Graphic folders and ipl._bp) to:\n\n    Internal storage/Download/rabbit-hole\n\n" +
-                "or tap “Choose game folder”.");
-            patchView.setText("");
+            statusView.setText("Game files not found.\n\nCopy the whole game folder (the one containing BGI.exe, sysprg.arc and the data*.arc files) to:" +
+                "\n\n    Internal storage/Download/rabbit-hole\n\n" +
+                "or tap “Choose game folder”. The English patch can stay zipped in Download: Rabbithole installs it for you.");
+            setPatchText(0x99EBEBF5, "Which game and patch? Tap here.", true);
             playButton.setEnabled(false);
             playButton.setAlpha(0.5f);
             return;
@@ -640,16 +711,7 @@ public class GameLauncherActivity extends AppCompatActivity {
         String patchStatus = preferences.getString(PREF_PATCH_STATUS, null);
         if (patchStatus != null) statusView.append("\n\n" + patchStatus);
 
-        ArrayList<String> missing = checkEnglishPatch(gameDir);
-        if (missing.isEmpty()) {
-            patchView.setTextColor(0xFF6A9BE0);   // purple-tinged blue, brightened a touch for small text
-            patchView.setText("✓ English patch detected (Script, Graphic, ipl._bp)");
-        }
-        else {
-            patchView.setTextColor(0xFFF2C266);
-            patchView.setText("⚠ English patch incomplete — missing: " + String.join(", ", missing) +
-                ".\nThe game will run, but those parts will stay in Japanese. Copy the patch's Script and Graphic folders and ipl._bp next to BGI.exe.");
-        }
+        refreshPatchStatus(gameDir);
     }
 
     private void pickFolder() {
@@ -752,12 +814,17 @@ public class GameLauncherActivity extends AppCompatActivity {
         Executors.newSingleThreadExecutor().execute(() -> {
             String error = null;
             try {
+                // English patch from the player's downloads, if it isn't installed yet. Must come before GamePatcher,
+                // whose phone changes are made against the patch's files.
+                String englishStatus = installEnglishPatch(dir, handler);
+
                 // Phone text patches (proportional 1.5x English, wider dialogue box, word wrap).
                 GamePatcher.Result pr = GamePatcher.apply(this, dir, !preferences.getBoolean(PREF_SKIP_INTROS, true), preferences.getBoolean(PREF_UNLOCK_ALL, false),
                         preferences.getBoolean(PREF_SHORT_CREDITS, true));
                 String status = pr.problems.isEmpty()
                     ? "\u2713 Phone text patches applied (" + (pr.patched + pr.alreadyDone) + " files)"
                     : "\u26A0 " + pr.problems.size() + " file(s) could not be patched: " + String.join("; ", pr.problems.subList(0, Math.min(3, pr.problems.size())));
+                if (englishStatus != null) status = englishStatus + "\n" + status;
                 preferences.edit().putString(PREF_PATCH_STATUS, status).apply();
 
                 RootFS rootFS = RootFS.find(this);

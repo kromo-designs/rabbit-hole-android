@@ -7,8 +7,8 @@
 phone through Wine and Box64 (a customised [Winlator](https://github.com/brunodev85/winlator)), with a launcher
 and touch controls made for reading a visual novel.
 
-> **No game files are included.** You need your own copy of the game (Windows, HD edition) with the
-> Oneline English patch installed. Everything Rabbithole changes in the game is rebuilt on your phone from
+> **No game files are included.** You need your own copy of the game (Windows, Full Voice HD edition) and
+> the Oneline English patch, which Rabbithole installs for you straight from its download. Everything Rabbithole changes in the game is rebuilt on your phone from
 > your own files. See [SETUP.md](SETUP.md).
 
 Rabbithole is a fan project. It is not affiliated with or endorsed by KeroQ, the game's publishers or the
@@ -19,6 +19,8 @@ Oneline translation team.
 <p align="center"><img src="docs/before-after.png" alt="The same line before and after: the original small, thin text over a pale box, and Rabbithole's larger serif text in a dark box" width="100%"></p>
 
 - **Boots straight into the game.** Tap PLAY. The Windows environment sets itself up on first launch.
+- **Installs the English patch for you.** Drop the patch download in your Download folder, zipped (.zip,
+  .7z or split parts). Rabbithole finds it, checks every file and installs it at PLAY.
 - **Touch controls for reading.** Tap to advance, long-press for the menu, swipe down for the backlog, and
   side buttons in the black bars (MENU, LOG, HIDE, SKIP, AUTO, SYSTEM, NEXT).
 - **Text made for a phone screen.**
@@ -62,7 +64,7 @@ Rabbithole does not link to or support unofficial downloads of the game.
 
 ## Install
 
-1. Download `Rabbithole-v1.4.apk` from [Releases](../../releases).
+1. Download `Rabbithole-v1.5.apk` from [Releases](../../releases).
 2. Follow **[SETUP.md](SETUP.md)** to copy your game to the phone and start it.
 
 ## How it stays game-free
@@ -72,6 +74,8 @@ The release contains no images, scripts, voices or text from the game. Instead:
 - `assets/subahibi/delta/` holds XOR differences between each modified file and the player's original.
 - `assets/subahibi/gamepatch.txt` holds byte patches stored only as checksums plus XOR differences.
 - `assets/subahibi/voices.txt` holds the names of the voice clips to pull from the game's archives.
+- `assets/subahibi/englishpatch.txt` holds the size and MD5 of each English patch file, so the app can find
+  the patch in the player's own download and check what it extracts. The patch itself is never included.
 
 At PLAY, `GamePatcher` reads the player's own files. `BgiCodec` decodes the engine's archive and image
 formats: BURIKO ARC20, DSC, and CompressedBG v1/v2. The patcher then applies the differences and checks each
@@ -99,6 +103,7 @@ The `tools/` folder holds the Python scripts that produced the patches. They rea
 - `patch_title.py`, `patch_credits.py` and `patch_unlock.py`: the menu scripts.
 - `make_reading_font.py`: the font.
 - `make_patch_list.py` and `make_deltas.py`: turn the results into the game-free patch data above.
+- `make_englishpatch_manifest.py`: the English patch fingerprints.
 - `make_graphics.py`: draws the launcher artwork.
 
 ## Privacy

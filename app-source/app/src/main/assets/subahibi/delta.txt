@@ -48,7 +48,7 @@ gamefiles Graphic/CVTD/SGMsgWnd000500 sysgrp.arc 54256 a239607d480b8a52d289ed3e1
 gamefiles Graphic/CVTD/SGMsgWnd000600 sysgrp.arc 54256 dfca56d8e7b84570fcd23fb0578d6cde
 gamefiles Graphic/CVTD/SGMsgWnd000700 sysgrp.arc 54256 2041c7bc776887e584c69a7ddca133b5
 gamefiles Graphic/CVTD/SGMsgWnd990000 loose 1699856 040fe4278f4847ea8be3103c6ba8fc1c
-gamefiles Graphic/CVTD/SGMsgWnd990100 loose 4915216 c931bd6f410b915c16c6e87fefa8abfa
+gamefiles Graphic/CVTD/SGMsgWnd990100 loose 4915216 66502d7a8cc0523e1517b58f5ea6b320
 gamefiles Graphic/CVTD/SGScene200000 sysgrp.arc 4915216 0493e009237026fe6087150e45c8b342
 gamefiles Graphic/CVTD/SGScene200001 sysgrp.arc 4915216 e56ff635a1398b42d3be8a14dd03e3df
 gamefiles Graphic/CVTD/SGScene200100 sysgrp.arc 16400 3aae6e97dca28aaa02fccc31472557e2
